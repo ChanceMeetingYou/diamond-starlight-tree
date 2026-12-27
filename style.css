@@ -13,6 +13,13 @@
 
 * { box-sizing: border-box; }
 
+.sub-title[hidden],
+.dock-tab[hidden],
+.dock[hidden],
+.orb-btn[hidden] {
+  display: none;
+}
+
 html, body {
   margin: 0;
   width: 100%;
