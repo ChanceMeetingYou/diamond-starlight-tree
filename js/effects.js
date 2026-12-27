@@ -1,6 +1,6 @@
 // 星钻圣诞树 · 领航星碎钻火花、天降钻石银河雨、地起极光星潮升空、超大三层五彩碎钻烟花与许愿星
 import * as THREE from 'three';
-import { TREE_BASE_Y, TREE_HEIGHT, TREE_BASE_R, THEMES } from './config.js';
+import { TREE_BASE_Y, TREE_HEIGHT, TREE_BASE_R, DEFAULT_THEME, THEMES } from './config.js';
 
 const GEM_SPARK_VERT = `
   attribute float aLife;
@@ -128,7 +128,7 @@ function createSparkPool(parent, maxCount, dpr) {
 
 export function createStarEffects(root, scene, starTex) {
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  let activeThemeKey = 'silver';
+  let activeThemeKey = DEFAULT_THEME;
 
   // 1. 领航星主体 + 碎钻炸裂火花池
   const leadSpriteMat = new THREE.SpriteMaterial({

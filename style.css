@@ -1,14 +1,14 @@
 :root {
-  --bg-top: #030714;
-  --bg-mid: #08152e;
-  --bg-bot: #02050d;
+  --bg-top: #12070f;
+  --bg-mid: #260f21;
+  --bg-bot: #090308;
   --glass: rgba(8, 16, 34, 0.42);
   --glass-border: rgba(190, 224, 255, 0.18);
   --text-main: #eef5ff;
   --text-sub: rgba(214, 232, 255, 0.6);
-  --accent: #b7e4ff;
+  --accent: #ffa3ce;
   --accent-soft: rgba(165, 218, 255, 0.16);
-  --title-glow: rgba(155, 215, 255, 0.45);
+  --title-glow: rgba(255, 148, 202, 0.60);
 }
 
 * { box-sizing: border-box; }

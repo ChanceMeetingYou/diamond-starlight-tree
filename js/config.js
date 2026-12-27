@@ -4,6 +4,8 @@ export const TREE_BASE_Y = -5.4;
 export const TREE_HEIGHT = 16.0;
 export const TREE_BASE_R = 5.35;
 
+export const DEFAULT_THEME = 'rose';
+
 export const THEMES = {
   silver: {
     name: '星海银钻',

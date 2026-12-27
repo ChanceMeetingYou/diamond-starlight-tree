@@ -4,7 +4,7 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import {
-  THEMES, TREE_BASE_Y, TREE_HEIGHT, TREE_BASE_R,
+  DEFAULT_THEME, THEMES, TREE_BASE_Y, TREE_HEIGHT, TREE_BASE_R,
   buildTreeSandPositions, buildGalaxySea,
 } from './config.js';
 import {
@@ -29,8 +29,9 @@ const LEAD_END = LEAD_START + LEAD_DUR; // 9.4s 落定树顶
 
 export function createStarlightScene(container, onPhotoClick) {
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color('#040b1e');
-  scene.fog = new THREE.FogExp2('#040b1e', 0.011);
+  const defaultBackground = THEMES[DEFAULT_THEME].sceneBg;
+  scene.background = new THREE.Color(defaultBackground);
+  scene.fog = new THREE.FogExp2(defaultBackground, 0.011);
   const camera = new THREE.PerspectiveCamera(44, window.innerWidth / window.innerHeight, 0.1, 220);
   camera.position.set(0, 7.2, 30.2);
   camera.lookAt(0, 2.45, 0);
@@ -202,7 +203,7 @@ export function createStarlightScene(container, onPhotoClick) {
   }
 
   // 主题、形态与开场导演状态机
-  let activeTheme = 'silver', activeShape = 'tree', introTime = 0, introLandedBurst = false;
+  let activeTheme = DEFAULT_THEME, activeShape = 'tree', introTime = 0, introLandedBurst = false;
 
   function replayIntro() {
     introTime = 0;
@@ -294,7 +295,7 @@ export function createStarlightScene(container, onPhotoClick) {
     };
   }
 
-  setTheme('silver');
+  setTheme(activeTheme);
   replayIntro();
 
   const ctrl = {
